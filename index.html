@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Squeezing Sushi - 模拟经营游戏</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- 背景音乐 -->
+    <audio id="backgroundMusic" loop>
+        <source src="Squeezing Sushi/music_1.mp4.m4a" type="audio/mp4">
+        <source src="Squeezing Sushi/music_1.mp4.m4a" type="audio/mpeg">
+        您的浏览器不支持音频播放。
+    </audio>
+</head>
+<body>
+    <div class="game-container">
+        <header class="game-header">
+            <h1>🍣 Squeezing Sushi</h1>
+            <div class="music-controls">
+                <button id="musicToggle" class="btn btn-secondary music-btn">🎵 音乐</button>
+            </div>
+        </header>
+
+        <main class="game-main">
+            <section class="top-row">
+                <div class="box" id="customer-need">
+                    <img src="images/customer-request.svg" alt="顾客要求" class="ui-label">
+                    <div id="needs-list" class="needs-list"></div>
+                    <button id="btn-new" class="btn btn-primary">Start</button>
+                </div>
+                <div class="box" id="customer-box">
+                    <img src="images/customer.svg" alt="顾客" class="ui-label">
+                    <p id="tip">点击食材制作寿司，捏完成手握</p>
+                </div>
+                <div class="box score-board">
+                    <div class="score-item">
+                        <img src="images/timer.svg" alt="秒表" class="ui-icon">
+                        <span id="timer">120</span>s
+                    </div>
+                    <div class="score-item">
+                        <img src="images/target.svg" alt="目标金额" class="ui-icon">
+                        <span id="target">160</span>
+                    </div>
+                    <div class="score-item">
+                        <img src="images/money.svg" alt="金额" class="ui-icon">
+                        <span id="money">0</span>
+                    </div>
+                    <div class="score-item">
+                        <span>📦 订单: </span>
+                        <span id="level">∞</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="tray-row">
+                <div class="tray" id="tray">
+                    <img src="images/tray.svg" alt="餐盘" class="tray-image">
+                </div>
+            </section>
+
+            <section class="bottom-row">
+                <div class="ingredients">
+                    <button class="btn ingredient" id="rice">
+                        <img src="images/rice.svg" alt="米饭" class="ingredient-icon">
+                    </button>
+                    <button class="btn ingredient" id="salmon">
+                        <img src="images/salmon.svg" alt="三文鱼" class="ingredient-icon">
+                    </button>
+                    <button class="btn ingredient" id="caviar">
+                        <img src="images/caviar.svg" alt="鱼子酱" class="ingredient-icon">
+                    </button>
+                    <button class="btn ingredient" id="seaweed">
+                        <img src="images/seaweed.svg" alt="海草" class="ingredient-icon">
+                    </button>
+                    <button class="btn btn-secondary" id="pinch">
+                        <img src="images/pinch.svg" alt="捏" class="action-icon">
+                    </button>
+                    <button class="btn btn-secondary" id="repeat">
+                        <img src="images/repeat.svg" alt="Repeat" class="action-icon">
+                    </button>
+                </div>
+                <div class="quick">
+                    <button class="btn btn-primary" id="pickle">
+                        <img src="images/pickle-roll.svg" alt="酸萝卜小卷" class="dish-icon">
+                        <span class="price-tag">+4</span>
+                    </button>
+                    <button class="btn btn-primary" id="miso">
+                        <img src="images/miso-soup.svg" alt="味增汤" class="dish-icon">
+                        <span class="price-tag">+3</span>
+                    </button>
+                    <button class="btn btn-success" id="serve">
+                        <img src="images/serving.svg" alt="上菜" class="action-icon">
+                        <span class="action-text">上菜</span>
+                    </button>
+                </div>
+                <div class="actions">
+                </div>
+            </section>
+        </main>
+        <!-- Squeezing 提示 -->
+        <div id="squeeze-label" class="squeeze-label" style="display:none;">Squeezing...</div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

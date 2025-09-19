@@ -1,0 +1,893 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    color: #333;
+    overflow-x: hidden;
+}
+
+.game-container {
+    width: 100vw;
+    height: 100vh;
+    margin: 0;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.game-header {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 12px;
+    padding: 8px 12px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(10px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: nowrap;
+    min-height: 60px;
+}
+
+.music-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.music-btn {
+    padding: 8px 16px;
+    font-size: 0.9rem;
+    min-width: auto;
+    min-height: auto;
+    transition: all 0.3s ease;
+}
+
+.music-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+.game-header h1 {
+    font-size: 1.8rem;
+    color: #2c3e50;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+    white-space: nowrap;
+}
+
+.score-board {
+    display: flex;
+    gap: 8px;
+    flex-wrap: nowrap;
+    align-items: center;
+}
+
+.score-item {
+    background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+    color: white;
+    padding: 6px 12px;
+    border-radius: 15px;
+    font-weight: bold;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 60px;
+    font-size: 0.8rem;
+}
+
+.ui-icon {
+    width: 16px;
+    height: 16px;
+    object-fit: contain;
+}
+
+.game-main {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+    overflow: hidden;
+}
+
+section {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 12px;
+    padding: 8px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(10px);
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+section h2 {
+    color: #2c3e50;
+    margin-bottom: 20px;
+    font-size: 1.8rem;
+    text-align: center;
+}
+
+.ui-label {
+    width: 100%;
+    max-width: 200px;
+    height: auto;
+    object-fit: contain;
+    margin-bottom: 15px;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.order-display {
+    background: #f8f9fa;
+    border: 2px dashed #dee2e6;
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+    margin-bottom: 20px;
+    min-height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* 手机横屏布局 */
+.top-row {
+    display: flex;
+    gap: 8px;
+    flex: 0 0 auto;
+    min-height: 80px;
+}
+
+.top-row .box {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 4px;
+}
+
+#customer-need {
+    flex: 2;
+}
+
+#customer-box {
+    flex: 1;
+}
+
+.score-board {
+    flex: 1;
+    display: flex;
+    flex-direction: row;
+    gap: 4px;
+    justify-content: center;
+}
+
+.tray-row {
+    flex: 0 0 auto;
+    min-height: 60px;
+}
+
+.tray-row .tray {
+    background: #eef2f7;
+    border: 3px solid #90a4ae;
+    border-radius: 40px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    padding: 10px 20px;
+    gap: 10px;
+    overflow-x: auto;
+    position: relative;
+    width: 100%;
+}
+
+.tray-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    border-radius: 40px;
+}
+
+.dish {
+    background: #ffd180;
+    border-radius: 14px;
+    padding: 8px 12px;
+    white-space: nowrap;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    position: relative;
+    z-index: 2;
+}
+
+.bottom-row {
+    display: flex;
+    gap: 8px;
+    flex: 1;
+    min-height: 120px;
+}
+
+.ingredients {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    grid-template-rows: 1fr 1fr 1fr;
+    gap: 6px;
+    align-items: center;
+    flex: 3;
+}
+
+.quick {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    align-items: center;
+    flex: 1;
+}
+
+.actions {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    align-items: center;
+    flex: 1;
+}
+
+#serve {
+    width: 100%;
+    min-height: 70px;
+}
+
+#rice {
+    grid-column: 1;
+    grid-row: 1 / 3;
+}
+
+#salmon {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+#caviar {
+    grid-column: 2;
+    grid-row: 2;
+}
+
+#seaweed {
+    grid-column: 3;
+    grid-row: 1 / 3;
+}
+
+#pinch {
+    grid-column: 4;
+    grid-row: 1 / 3;
+}
+
+#repeat {
+    grid-column: 1 / 5;
+    grid-row: 3;
+    width: 100%;
+}
+
+.ingredient-text, .action-text, .dish-text {
+    font-size: 0.7rem;
+    font-weight: bold;
+    text-align: center;
+    line-height: 1.2;
+    color: white;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.ingredient-icon, .action-icon, .dish-icon {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.btn.ingredient, .btn.btn-secondary, .btn.btn-primary, .btn.btn-success {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 70px;
+    min-height: 70px;
+    padding: 8px;
+    gap: 4px;
+    border-radius: 15px;
+    font-size: 0.7rem;
+    font-weight: bold;
+    text-align: center;
+    line-height: 1.2;
+}
+
+.price-tag {
+    font-size: 0.7rem;
+    font-weight: bold;
+    background: rgba(255, 255, 255, 0.9);
+    color: #2c3e50;
+    padding: 2px 6px;
+    border-radius: 8px;
+    margin-top: 4px;
+}
+
+.needs-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.need-chip {
+    background: #2196f3;
+    color: #fff;
+    padding: 6px 10px;
+    border-radius: 14px;
+}
+
+.sushi-menu {
+    margin-bottom: 30px;
+}
+
+.sushi-menu h3 {
+    color: #495057;
+    margin-bottom: 15px;
+    font-size: 1.3rem;
+}
+
+.menu-items {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+}
+
+.menu-item {
+    background: linear-gradient(45deg, #74b9ff, #0984e3);
+    color: white;
+    padding: 15px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.menu-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+.menu-item.selected {
+    background: linear-gradient(45deg, #00b894, #00a085);
+    transform: scale(1.05);
+}
+
+.sushi-name {
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+
+.sushi-price {
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+
+.current-order {
+    background: #f8f9fa;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.current-order h3 {
+    color: #495057;
+    margin-bottom: 15px;
+    font-size: 1.3rem;
+}
+
+.sushi-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 15px;
+    min-height: 50px;
+}
+
+.sushi-item {
+    background: linear-gradient(45deg, #fd79a8, #e84393);
+    color: white;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.sushi-item .remove-btn {
+    background: rgba(255, 255, 255, 0.3);
+    border: none;
+    color: white;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.sushi-item .remove-btn:hover {
+    background: rgba(255, 255, 255, 0.5);
+}
+
+.order-total {
+    text-align: right;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #2c3e50;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 25px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+.btn-primary {
+    background: linear-gradient(45deg, #74b9ff, #0984e3);
+    color: white;
+}
+
+.btn-secondary {
+    background: linear-gradient(45deg, #a29bfe, #6c5ce7);
+    color: white;
+}
+
+.btn-success {
+    background: linear-gradient(45deg, #00b894, #00a085);
+    color: white;
+}
+
+.btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.soup-question {
+    text-align: center;
+}
+
+.soup-question p {
+    font-size: 1.3rem;
+    margin-bottom: 25px;
+    color: #495057;
+}
+
+.soup-options {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.bill-details {
+    background: #f8f9fa;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.bill-item {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    padding: 5px 0;
+    border-bottom: 1px solid #dee2e6;
+}
+
+.bill-item:last-child {
+    border-bottom: none;
+}
+
+.final-total {
+    text-align: center;
+    font-size: 1.5rem;
+    color: #2c3e50;
+    margin-bottom: 20px;
+    padding: 15px;
+    background: linear-gradient(45deg, #fdcb6e, #e17055);
+    border-radius: 10px;
+    color: white;
+}
+
+.order-requirements {
+    background: #e3f2fd;
+    border: 2px solid #2196f3;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 20px;
+}
+
+.requirement-item {
+    display: inline-block;
+    background: #2196f3;
+    color: white;
+    padding: 5px 12px;
+    border-radius: 15px;
+    margin: 3px;
+    font-size: 0.9rem;
+}
+
+.requirement-item.completed {
+    background: #4caf50;
+}
+
+/* 手机横屏优化 */
+@media (orientation: landscape) and (max-height: 600px) {
+    .game-container {
+        padding: 5px;
+        gap: 4px;
+    }
+    
+    .game-header {
+        padding: 4px 8px;
+        min-height: 50px;
+    }
+    
+    .game-header h1 {
+        font-size: 1.4rem;
+    }
+    
+    .score-item {
+        padding: 4px 8px;
+        font-size: 0.7rem;
+        min-width: 50px;
+    }
+    
+    .ui-icon {
+        width: 14px;
+        height: 14px;
+    }
+    
+    .top-row {
+        min-height: 60px;
+    }
+    
+    .tray-row {
+        min-height: 45px;
+    }
+    
+    .tray-row .tray {
+        height: 40px;
+        padding: 6px 12px;
+    }
+    
+    .bottom-row {
+        min-height: 90px;
+    }
+    
+    .btn.ingredient, .btn.btn-secondary, .btn.btn-primary, .btn.btn-success {
+        min-width: 60px;
+        min-height: 60px;
+        font-size: 0.6rem;
+    }
+    
+    #rice, #salmon, #caviar, #seaweed, #miso, #pickle {
+        background-size: 50px 50px;
+        width: 60px;
+        height: 60px;
+    }
+    
+    .dish.salmon, .dish.caviar, .dish.seaweed, .dish.pickle {
+        background-size: 40px 30px;
+        width: 50px;
+        height: 35px;
+    }
+    
+    .dish.miso {
+        width: 50px;
+        height: 35px;
+        font-size: 0.5rem;
+    }
+}
+
+/* 超小屏幕优化 */
+@media (max-width: 480px) and (orientation: landscape) {
+    .game-container {
+        padding: 2px;
+        gap: 2px;
+    }
+    
+    .game-header h1 {
+        font-size: 1.2rem;
+    }
+    
+    .score-item {
+        padding: 2px 4px;
+        font-size: 0.6rem;
+        min-width: 40px;
+    }
+    
+    .ui-icon {
+        width: 12px;
+        height: 12px;
+    }
+    
+    .btn.ingredient, .btn.btn-secondary, .btn.btn-primary, .btn.btn-success {
+        min-width: 50px;
+        min-height: 50px;
+        font-size: 0.5rem;
+    }
+    
+    #rice, #salmon, #caviar, #seaweed, #miso, #pickle {
+        background-size: 40px 40px;
+        width: 50px;
+        height: 50px;
+    }
+    
+    .dish.salmon, .dish.caviar, .dish.seaweed, .dish.pickle {
+        background-size: 35px 25px;
+        width: 45px;
+        height: 30px;
+    }
+    
+    .dish.miso {
+        width: 45px;
+        height: 30px;
+        font-size: 0.4rem;
+    }
+}
+
+/* 动画效果 */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideIn {
+    from { transform: translateX(-100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes slideOut {
+    from { transform: translateX(0); opacity: 1; }
+    to { transform: translateX(100%); opacity: 0; }
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-10px); }
+    60% { transform: translateY(-5px); }
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+    20%, 40%, 60%, 80% { transform: translateX(5px); }
+}
+
+@keyframes glow {
+    0% { box-shadow: 0 0 5px rgba(116, 185, 255, 0.5); }
+    50% { box-shadow: 0 0 20px rgba(116, 185, 255, 0.8); }
+    100% { box-shadow: 0 0 5px rgba(116, 185, 255, 0.5); }
+}
+
+section {
+    animation: fadeIn 0.5s ease-out;
+}
+
+.menu-item:hover {
+    animation: pulse 0.6s ease-in-out;
+}
+
+.menu-item.selected {
+    animation: glow 1s ease-in-out infinite;
+}
+
+.sushi-item {
+    animation: slideIn 0.3s ease-out;
+}
+
+.requirement-item.completed {
+    animation: bounce 0.6s ease-out;
+}
+
+/* 通知样式 */
+.notification {
+    font-family: 'Arial', sans-serif;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+/* 按钮点击效果 */
+.btn:active {
+    transform: translateY(1px) scale(0.98);
+}
+
+/* Squeezing 标签 */
+.squeeze-label {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: linear-gradient(45deg, #74b9ff, #0984e3);
+    color: #fff;
+    padding: 16px 26px;
+    border-radius: 14px;
+    font-weight: bold;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    z-index: 2000;
+    animation: pulse 0.6s ease-in-out infinite;
+}
+
+/* 分数更新动画 */
+.score-item {
+    transition: all 0.3s ease;
+}
+
+.score-item.updated {
+    animation: pulse 0.5s ease-out;
+}
+
+/* 订单完成动画 */
+.final-total {
+    animation: glow 2s ease-in-out;
+}
+
+/* 错误状态动画 */
+.error-shake {
+    animation: shake 0.5s ease-in-out;
+}
+
+/* 食材按钮图片样式 - 手机横屏优化 */
+#rice {
+    background: url('Squeezing Sushi/btn/ui_btn_米饭.png') center/contain no-repeat;
+    background-size: 60px 60px;
+    width: 70px;
+    height: 70px;
+    border-radius: 12px;
+    color: transparent;
+    font-size: 0;
+}
+
+#salmon {
+    background: url('Squeezing Sushi/btn/ui_btn_三文鱼.png') center/contain no-repeat;
+    background-size: 60px 60px;
+    width: 70px;
+    height: 70px;
+    border-radius: 12px;
+    color: transparent;
+    font-size: 0;
+}
+
+#caviar {
+    background: url('Squeezing Sushi/btn/ui_btu_鱼子酱.png') center/contain no-repeat;
+    background-size: 60px 60px;
+    width: 70px;
+    height: 70px;
+    border-radius: 12px;
+    color: transparent;
+    font-size: 0;
+}
+
+#seaweed {
+    background: url('Squeezing Sushi/btn/ui_btn_海草.png') center/contain no-repeat;
+    background-size: 60px 60px;
+    width: 70px;
+    height: 70px;
+    border-radius: 12px;
+    color: transparent;
+    font-size: 0;
+}
+
+#miso {
+    background: url('Squeezing Sushi/btn/ui_btn_味增汤.png') center/contain no-repeat;
+    background-size: 60px 60px;
+    width: 70px;
+    height: 70px;
+    border-radius: 12px;
+    color: transparent;
+    font-size: 0;
+}
+
+#pickle {
+    background: url('Squeezing Sushi/btn/ui_btn_酸萝卜小卷.png') center/contain no-repeat;
+    background-size: 60px 60px;
+    width: 70px;
+    height: 70px;
+    border-radius: 12px;
+    color: transparent;
+    font-size: 0;
+}
+
+/* 寿司成品图片样式 - 手机横屏优化 */
+.dish.salmon {
+    background: url('Squeezing Sushi/制作完成的寿司/三文鱼寿司.png') center/contain no-repeat;
+    background-size: 50px 35px;
+    width: 60px;
+    height: 40px;
+    border-radius: 8px;
+    color: transparent;
+    font-size: 0;
+}
+
+.dish.caviar {
+    background: url('Squeezing Sushi/制作完成的寿司/鱼子酱寿司.png') center/contain no-repeat;
+    background-size: 50px 35px;
+    width: 60px;
+    height: 40px;
+    border-radius: 8px;
+    color: transparent;
+    font-size: 0;
+}
+
+.dish.seaweed {
+    background: url('Squeezing Sushi/制作完成的寿司/海草寿司.png') center/contain no-repeat;
+    background-size: 50px 35px;
+    width: 60px;
+    height: 40px;
+    border-radius: 8px;
+    color: transparent;
+    font-size: 0;
+}
+
+.dish.pickle {
+    background: url('Squeezing Sushi/制作完成的寿司/酸萝卜小卷.png') center/contain no-repeat;
+    background-size: 50px 35px;
+    width: 60px;
+    height: 40px;
+    border-radius: 8px;
+    color: transparent;
+    font-size: 0;
+}
+
+.dish.miso {
+    background: linear-gradient(45deg, #ffd180, #ffb74d);
+    color: #333;
+    font-size: 0.6rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 40px;
+    border-radius: 8px;
+    font-weight: bold;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+}
